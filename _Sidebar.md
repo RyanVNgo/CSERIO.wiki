@@ -1,1 +1,1 @@
-Methods
+[Home](https://github.com/RyanVNgo/CSERIO/wiki/)
