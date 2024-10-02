@@ -81,7 +81,6 @@ File access modes.
 #define RGB           100
 #define BGR           101
 
-
 /**
  * Little Endian types
  */
