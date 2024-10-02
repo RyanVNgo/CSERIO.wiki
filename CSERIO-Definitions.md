@@ -30,6 +30,9 @@ File access modes.
 
 ### Header Descriptors
 ```C
+/**
+ * Number of header records.
+ */
 #define HDR_UNIT_COUNT          13
 
 /**
