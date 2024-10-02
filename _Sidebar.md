@@ -11,3 +11,5 @@
  > [SER File IO Modes](https://github.com/RyanVNgo/CSERIO/wiki/CSERIO-Definitions#ser-file-io-modes) <br>
  > [Header Descriptors](https://github.com/RyanVNgo/CSERIO/wiki/CSERIO-Definitions#header-descriptors) <br>
  > [Image Descriptors](https://github.com/RyanVNgo/CSERIO/wiki/CSERIO-Definitions#image-descriptors)
+
+### [Core Routines]()
