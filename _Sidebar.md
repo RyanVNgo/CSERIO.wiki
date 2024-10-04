@@ -12,6 +12,8 @@
  > [Header Descriptors](https://github.com/RyanVNgo/CSERIO/wiki/CSERIO-Definitions#header-descriptors) <br>
  > [Image Descriptors](https://github.com/RyanVNgo/CSERIO/wiki/CSERIO-Definitions#image-descriptors)
 
+## [CSERIO Errors](https://github.com/RyanVNgo/CSERIO/wiki/CSERIO-Errors)
+
 ## [Core Routines](https://github.com/RyanVNgo/CSERIO/wiki/Core-Routines)
  > [cserio_verison_number()](https://github.com/RyanVNgo/CSERIO/wiki/Core-Routines#float-cserio_version_numberfloat-version) <br>
  > [ser_open_file()](https://github.com/RyanVNgo/CSERIO/wiki/Core-Routines#int-ser_open_fileserfile-sptr-char-filename-int-mode-int-status) <br>
