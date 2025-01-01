@@ -8,15 +8,32 @@ Or you can download the latest release at [https://github.com/RyanVNgo/CSERIO/re
 ***
 
 ### Building CSERIO on Unix Systems
-The CSERIO library is build by typing the commands:
+The CSERIO library is built by the commands:
 
 ```
-> ./configure [--prefix=/target/install/path]
 > make
-> make install (optional)
+> make install prefix={target/directory}
 ```
 
-The `make` command will create the `libcserio.a` library file and dump it into the `src` directory. The required header files are also in the `src` directory.
+Running `make` will build the project and create a `bin` directory. The necessary `libcserio.a` library file and `cserio.h` header file are placed into the subdirectories `/lib` and `/include` within the `bin` directory.
 
-The `--prefix` argument specifies the path to the directory that CSERIO will install the include and library files when the optional `make install` command is run. When installed, two new directories (if no already present) will be created in the target directory: `/include` and `/lib`.
+Running `make install` with a completed `prefix=` argument to a target directory will place the necessary files for using CSERIO into the target directory. This install mimics the file organization of the `bin` directory when running `make`. If `prefix` is not defined, `make install` will not do anything.
 
+Example install:
+```
+> make install prefix=/myProject
+```
+Target directory final structure:
+```
+myProject
+├── include/
+│   └── cserio.h
+├── lib/
+│   └── libcserio.a
+│
+├── src/
+│   ├── myProject.c
+│   └── myProject_other_file.c
+├── Makefile
+└── README.md
+```
