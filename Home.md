@@ -1,3 +1,0 @@
-# CSERIO Wiki
-
-WIP
