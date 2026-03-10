@@ -1,4 +1,4 @@
-## CSERIO Definitions
+## CSERIO Defines
 
 ```C
 /*-------------------- SER File IO Modes --------------------*/
