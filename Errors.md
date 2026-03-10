@@ -1,4 +1,4 @@
-### Error Handling
+## Error Handling
 Almost every routine in CSERIO communicates an error status value to the user in two ways: as a modification
 of the `status` paramater of the routine, and as the return value of the routine.
 
@@ -13,7 +13,7 @@ minimize the chances for errors or invalid state in the SER file, the routine wi
 not alter the `status` value.
 
 
-### CSERIO Errors
+## CSERIO Errors
 
 ```C
 /*-------------------- Core Errors --------------------*/
