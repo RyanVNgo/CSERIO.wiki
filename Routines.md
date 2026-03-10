@@ -1,6 +1,6 @@
-### Core Routines
+## Core Routines
 
-#### cserio_version_number
+### cserio_version_number
 ```C
 /*  @brief  Provides the Major, Minor, and Micro numbers for
  *          the current version of CSERIO.
@@ -12,9 +12,9 @@
 void cserio_version_number(int* major, int* minor, int* micro);
 ```
 
-### SER Access Routines
+## SER Access Routines
 
-#### ser_create_file
+### ser_create_file
 ```C
 /*  @brief  Create a new SER file.
  *
@@ -26,7 +26,7 @@ void cserio_version_number(int* major, int* minor, int* micro);
 int ser_create_file(serfile** sptr, const char* path, int* status);
 ```
 
-#### ser_open_file
+### ser_open_file
 ```C
 /*  @brief  Opens existing SER file
  *
@@ -39,7 +39,7 @@ int ser_create_file(serfile** sptr, const char* path, int* status);
 int ser_open_file(serfile** sptr, const char* path, int mode, int* status);
 ```
 
-#### ser_close_file
+### ser_close_file
 ```C
 /*  @brief  Close SER file
  *
@@ -53,9 +53,9 @@ int ser_open_file(serfile** sptr, const char* path, int mode, int* status);
 int ser_close_file(serfile* sptr, int* status);
 ```
 
-### Header Routines
+## Header Routines
 
-#### ser_get_rec_count
+### ser_get_rec_count
 ```C
 /*  @brief  Returns number of records in the header
  *
@@ -70,7 +70,7 @@ int ser_close_file(serfile* sptr, int* status);
 int ser_get_rec_count(serfile* sptr, int* rec_count, int* status);
 ```
 
-#### ser_get_file_id
+### ser_get_file_id
 ```C
 /*  @brief  Get File ID
  *  @param  sptr        (I)     - Pointer to serfile.
@@ -81,7 +81,7 @@ int ser_get_rec_count(serfile* sptr, int* rec_count, int* status);
 int ser_get_file_id(const serfile* sptr, char* file_id, int* status);
 ```
 
-#### ser_get_lu_id
+### ser_get_lu_id
 ```C
 /*  @brief  Get LU ID
  *  @param  sptr        (I)     - Pointer to serfile.
@@ -92,7 +92,7 @@ int ser_get_file_id(const serfile* sptr, char* file_id, int* status);
 int ser_get_lu_id(const serfile* sptr, int32_t* lu_id, int* status);
 ```
 
-#### ser_get_color_id
+### ser_get_color_id
 ```C
 /*  @brief  Get Color ID
  *  @param  sptr        (I)     - Pointer to serfile.
@@ -103,7 +103,7 @@ int ser_get_lu_id(const serfile* sptr, int32_t* lu_id, int* status);
 int ser_get_color_id(const serfile* sptr, int32_t* color_id, int* status);
 ```
 
-#### ser_get_little_endian
+### ser_get_little_endian
 ```C
 /*  @brief  Get Litte Endian
  *  @param  sptr            (I)     - Pointer to serfile.
@@ -114,7 +114,7 @@ int ser_get_color_id(const serfile* sptr, int32_t* color_id, int* status);
 int ser_get_little_endian(const serfile* sptr, int32_t* little_endian, int* status);
 ```
 
-#### ser_get_image_width
+### ser_get_image_width
 ```C
 /*  @brief  Get Image Width
  *  @param  sptr            (I)     - Pointer to serfile.
@@ -125,7 +125,7 @@ int ser_get_little_endian(const serfile* sptr, int32_t* little_endian, int* stat
 int ser_get_image_width(const serfile* sptr, int32_t* image_width, int* status);
 ```
 
-#### ser_get_image_height
+### ser_get_image_height
 ```C
 /*  @brief  Get Image Height 
  *  @param  sptr            (I)     - Pointer to serfile.
@@ -136,7 +136,7 @@ int ser_get_image_width(const serfile* sptr, int32_t* image_width, int* status);
 int ser_get_image_height(const serfile* sptr, int32_t* image_height, int* status);
 ```
 
-#### ser_get_pixel_depth_per_plane
+### ser_get_pixel_depth_per_plane
 ```C
 /*  @brief  Get Pixel Depth Per Plane
  *  @param  sptr                    (I)     - Pointer to serfile.
@@ -147,7 +147,7 @@ int ser_get_image_height(const serfile* sptr, int32_t* image_height, int* status
 int ser_get_pixel_depth_per_plane(const serfile* sptr, int32_t* pixel_depth_per_plane, int* status);
 ```
 
-#### ser_get_frame_count
+### ser_get_frame_count
 ```C
 /*  @brief  Get Frame Count
  *  @param  sptr        (I)     - Pointer to serfile.
@@ -158,7 +158,7 @@ int ser_get_pixel_depth_per_plane(const serfile* sptr, int32_t* pixel_depth_per_
 int ser_get_frame_count(const serfile* sptr, int32_t* frame_count, int* status);
 ```
 
-#### ser_get_observer
+### ser_get_observer
 ```C
 /*  @brief  Get Observer
  *  @param  sptr        (I)     - Pointer to serfile.
@@ -169,7 +169,7 @@ int ser_get_frame_count(const serfile* sptr, int32_t* frame_count, int* status);
 int ser_get_observer(const serfile* sptr, char* observer, int* status);
 ```
 
-#### ser_get_instrument
+### ser_get_instrument
 ```C
 /*  @brief  Get Instrument 
  *  @param  sptr        (I)     - Pointer to serfile.
@@ -180,7 +180,7 @@ int ser_get_observer(const serfile* sptr, char* observer, int* status);
 int ser_get_instrument(const serfile* sptr, char* instrument, int* status);
 ```
 
-#### ser_get_telescope
+### ser_get_telescope
 ```C
 /*  @brief  Get Telescope
  *  @param  sptr        (I)     - Pointer to serfile.
@@ -191,7 +191,7 @@ int ser_get_instrument(const serfile* sptr, char* instrument, int* status);
 int ser_get_telescope(const serfile* sptr, char* telescope, int* status);
 ```
 
-#### ser_get_date_time
+### ser_get_date_time
 ```C
 /*  @brief  Get Date Time
  *  @param  sptr        (I)     - Pointer to serfile.
@@ -202,7 +202,7 @@ int ser_get_telescope(const serfile* sptr, char* telescope, int* status);
 int ser_get_date_time(const serfile* sptr, int64_t* date_time, int* status);
 ```
 
-#### ser_get_date_time_utc
+### ser_get_date_time_utc
 ```C
 /*  @brief  Get Date Time UTC
  *  @param  sptr            (I)     - Pointer to serfile.
@@ -213,7 +213,7 @@ int ser_get_date_time(const serfile* sptr, int64_t* date_time, int* status);
 int ser_get_date_time_utc(const serfile* sptr, int64_t* date_time_utc, int* status);
 ```
 
-#### ser_set_file_id
+### ser_set_file_id
 ```C
 /*  @brief  Set File ID.
  *  @param  sptr                (I)     - Pointer to serfile.
@@ -224,7 +224,7 @@ int ser_get_date_time_utc(const serfile* sptr, int64_t* date_time_utc, int* stat
 int ser_set_file_id(serfile* sptr, const char* file_id, int* status);
 ```
 
-#### ser_set_lu_id
+### ser_set_lu_id
 ```C
 /*  @brief  Set LU ID.
  *  @param  sptr                (I)     - Pointer to serfile.
@@ -235,7 +235,7 @@ int ser_set_file_id(serfile* sptr, const char* file_id, int* status);
 int ser_set_lu_id(serfile* sptr, const int32_t lu_id, int* status);
 ```
 
-#### ser_set_color_id
+### ser_set_color_id
 ```C
 /*  @brief  Set Color ID.
  *  @param  sptr                (I)     - Pointer to serfile.
@@ -246,7 +246,7 @@ int ser_set_lu_id(serfile* sptr, const int32_t lu_id, int* status);
 int ser_set_color_id(serfile* sptr, const int32_t color_id, int* status);
 ```
 
-#### ser_set_little_endian
+### ser_set_little_endian
 ```C
 /*  @brief  Set Little Endian.
  *  @param  sptr                (I)     - Pointer to serfile.
@@ -257,7 +257,7 @@ int ser_set_color_id(serfile* sptr, const int32_t color_id, int* status);
 int ser_set_little_endian(serfile* sptr, const int32_t little_endian, int* status);
 ```
 
-#### ser_set_image_width
+### ser_set_image_width
 ```C
 /*  @brief  Set Image Width.
  *  @param  sptr                (I)     - Pointer to serfile.
@@ -268,7 +268,7 @@ int ser_set_little_endian(serfile* sptr, const int32_t little_endian, int* statu
 int ser_set_image_width(serfile* sptr, const uint32_t image_width, int* status);
 ```
 
-#### ser_set_image_height
+### ser_set_image_height
 ```C
 /*  @brief  Set Image Height. 
  *  @param  sptr                (I)     - Pointer to serfile.
@@ -279,7 +279,7 @@ int ser_set_image_width(serfile* sptr, const uint32_t image_width, int* status);
 int ser_set_image_height(serfile* sptr, const uint32_t image_height, int* status);
 ```
 
-#### ser_set_pixel_depth_per_plane
+### ser_set_pixel_depth_per_plane
 ```C
 /*  @brief  Set Pixel Depth Per Plane.  
  *  @param  sptr                    (I)     - Pointer to serfile.
@@ -290,7 +290,7 @@ int ser_set_image_height(serfile* sptr, const uint32_t image_height, int* status
 int ser_set_pixel_depth_per_plane(serfile* sptr, const int32_t pixel_depth_per_plane, int* status);
 ```
 
-#### ser_set_observer
+### ser_set_observer
 ```C
 /*  @brief  Set Observer.
  *  @param  sptr                (I)     - Pointer to serfile.
@@ -301,7 +301,7 @@ int ser_set_pixel_depth_per_plane(serfile* sptr, const int32_t pixel_depth_per_p
 int ser_set_observer(serfile* sptr, const char* observer, int* status);
 ```
 
-#### ser_set_instrument
+### ser_set_instrument
 ```C
 /*  @brief  Set Instrument. 
  *  @param  sptr                (I)     - Pointer to serfile.
@@ -312,7 +312,7 @@ int ser_set_observer(serfile* sptr, const char* observer, int* status);
 int ser_set_instrument(serfile* sptr, const char* instrument, int* status);
 ```
 
-#### ser_set_telescope
+### ser_set_telescope
 ```C
 /*  @brief  Set Telescope. 
  *  @param  sptr                (I)     - Pointer to serfile.
@@ -323,7 +323,7 @@ int ser_set_instrument(serfile* sptr, const char* instrument, int* status);
 int ser_set_telescope(serfile* sptr, const char* telescope, int* status);
 ```
 
-#### ser_set_date_time
+### ser_set_date_time
 ```C
 /*  @brief  Set Date Time. 
  *  @param  sptr                (I)     - Pointer to serfile.
@@ -334,7 +334,7 @@ int ser_set_telescope(serfile* sptr, const char* telescope, int* status);
 int ser_set_date_time(serfile* sptr, const int64_t date_time, int* status);
 ```
 
-#### ser_set_date_time_utc
+### ser_set_date_time_utc
 ```C
 /*  @brief  Set Date Time. 
  *  @param  sptr                (I)     - Pointer to serfile.
@@ -345,9 +345,9 @@ int ser_set_date_time(serfile* sptr, const int64_t date_time, int* status);
 int ser_set_date_time_utc(serfile* sptr, const int64_t date_time_utc, int* status);
 ```
 
-### Image Routines
+## Image Routines
 
-#### ser_get_number_of_planes
+### ser_get_number_of_planes
 ```C
 /*  @brief  Get number of planes per frame.
  *  @param  sptr    (I)     - Pointer to serfile.
@@ -358,7 +358,7 @@ int ser_set_date_time_utc(serfile* sptr, const int64_t date_time_utc, int* statu
 int ser_get_number_of_planes(serfile* sptr, int* nop, int* status);
 ```
 
-#### ser_get_bytes_per_pixel
+### ser_get_bytes_per_pixel
 ```C
 /*  @brief  Returns the number of bytes representing each pixel.
  *
@@ -374,7 +374,7 @@ int ser_get_number_of_planes(serfile* sptr, int* nop, int* status);
 int ser_get_bytes_per_pixel(serfile* sptr, unsigned long* bytes_per_pixel, int* status); 
 ```
 
-#### ser_get_frame_byte_size
+### ser_get_frame_byte_size
 ```C
 /*  @brief  Returns the byte size of a single frame
  *  @param  sptr        (I)   - Pointer to serfile.
@@ -385,7 +385,7 @@ int ser_get_bytes_per_pixel(serfile* sptr, unsigned long* bytes_per_pixel, int* 
 int ser_get_frame_byte_size(serfile* sptr, unsigned long* byte_size, int* status);
 ```
 
-#### ser_read_frame
+### ser_read_frame
 ```C
 /*  @brief  Read the image frame at the index.
  *  
@@ -402,7 +402,7 @@ int ser_get_frame_byte_size(serfile* sptr, unsigned long* byte_size, int* status
 int ser_read_frame(serfile* sptr, void* dest, size_t idx, int* status);
 ```
 
-#### ser_append_frame
+### ser_append_frame
 ```C
 /*  @brief  Write image frame at the index.
  *
@@ -419,9 +419,9 @@ int ser_read_frame(serfile* sptr, void* dest, size_t idx, int* status);
 int ser_append_frame(serfile* sptr, const void* data, uint64_t timestamp, int* status);
 ```
 
-### Trailer Routines
+## Trailer Routines
 
-#### ser_enable_trailer
+### ser_enable_trailer
 ```C
 /*  @brief Enable the optional timestamp trailer.
  *
@@ -437,7 +437,7 @@ int ser_append_frame(serfile* sptr, const void* data, uint64_t timestamp, int* s
 int ser_enable_trailer(serfile* sptr, int* status);
 ```
 
-#### ser_get_timestamp
+### ser_get_timestamp
 ```C
 /*  @brief  Read trailer time stamp at index.
  *  @param  sptr    (I)     - Pointer to serfile.
