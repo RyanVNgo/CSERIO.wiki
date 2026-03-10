@@ -9,7 +9,7 @@ the include which will define the implementation.
 ```
 
 
-### Example Usage
+## Example Usage
 ```C
 #define CSERIO_IMPLMENTATION
 
