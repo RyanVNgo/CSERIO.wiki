@@ -1,4 +1,6 @@
 ### Core Routines
+
+#### cserio_version_number
 ```C
 /*  @brief  Provides the Major, Minor, and Micro numbers for
  *          the current version of CSERIO.
