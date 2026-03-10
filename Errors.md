@@ -1,4 +1,19 @@
-## Errors
+### Error Handling
+Almost every routine in CSERIO communicates an error status value to the user in two ways: as a modification
+of the `status` paramater of the routine, and as the return value of the routine.
+
+> [!IMPORTANT]
+> The `status` parameter of a routine call  **must be** valid and therefore not NULL. Passing a NULL value 
+> for `status` will likely result in a crash.
+
+Nearly all routines that have a `status` parameter 'inherit' the value assigned to `status` and fail immediately
+if the value is non-zero or not equal to `NO_ERROR`. This means that a routine will first check the value of
+`status` and if non-zero, it assumes an error from an earlier routine occured and had its value passed down. To
+minimize the chances for errors or invalid state in the SER file, the routine will fail immediately and will
+not alter the `status` value.
+
+
+### CSERIO Errors
 
 ```C
 /*-------------------- Core Errors --------------------*/
