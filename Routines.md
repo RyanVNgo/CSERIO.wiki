@@ -1,5 +1,3 @@
-## Routines
-
 ### Core Routines
 ```C
 /*  @brief  Provides the Major, Minor, and Micro numbers for
