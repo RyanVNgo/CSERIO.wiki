@@ -14,6 +14,8 @@ not alter the `status` value.
 
 
 ## CSERIO Errors
+If you're handling error codes, it is suggested to use the mnemonic definitions rather than their actual integer
+values. 
 
 ```C
 /*-------------------- Core Errors --------------------*/
