@@ -2,8 +2,6 @@
 * [[Usage]]
   * [[ Integration | Usage#integration ]]
   * [[ Example Usage | Usage#example-usage ]]
-* [[Guide]]
-  * [[ CSERIO Defines | Guide#cserio-defines ]]
 * [[Routines]]
   * [[ Core Routines | Routines#core-routines ]]
   * [[ SER Access Routines | Routines#ser-access-routines ]]
