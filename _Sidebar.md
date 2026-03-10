@@ -1,5 +1,7 @@
 * [[Home]]
 * [[Usage]]
+  - [[ Integration | Usage#integration ]]
+  - [[ Example Usage | Usage#example-usage ]]
 * [[Routines]]
 * [[Errors]]
   - [[Error Handling | Errors#error-handling]]
