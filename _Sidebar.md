@@ -2,3 +2,5 @@
 * [[Usage]]
 * [[Routines]]
 * [[Errors]]
+  - [[Error Handling | Errors#error-handling]]
+  - [[CSERIO Errors | Errors#cserio-errors]]
