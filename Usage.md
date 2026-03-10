@@ -1,4 +1,4 @@
-## Usage 
+## Integration 
 Compile `cserio.c` with your software like any other source file and include the `cserio.h` header like normal.
 
 In very simple cases, you could just include the `cserio.h` header and define `CSERIO_IMPLEMENTATION` before
