@@ -1,6 +1,25 @@
+## Primer
+There are several implementation/documentation details that should be known/considered 
+when using CSERIO routines.
+1. The first parameter of nearly all routines is a pointer to a struct of type `serfile`
+   and is required for proper functioning.
+2. The last parameter of nearly all routines is a pointer to an integer value known as
+   `status` that is used to communicate errors. More information on this can be found
+   on the [[Errors]] page.
+3. Parameters denoted by `(IO)` are considered input-output where the routine is expected
+   to modify the contents of the passed parameter. This is the method CSERIO uses to
+   return data to the user.
+4. Nearly all routines that involve reading or writing to the SER file are buffered. 
+   When a file is opened or created, all header and trailer data is read immediately and
+   stored in the `serfile`. Following reads and writes occur within the buffer. All changes
+   made to the buffer are written to the file upon close (*There may be a change or bypass
+   to this mechanism in a future update*).
+
+
 ## Core Routines
 
 ### cserio_version_number
+
 ```C
 /*  @brief  Provides the Major, Minor, and Micro numbers for
  *          the current version of CSERIO.
@@ -11,6 +30,9 @@
  */
 void cserio_version_number(int* major, int* minor, int* micro);
 ```
+This method simply exists to provide a more programmatic way of parsing the version
+numbers for CSERIO. The arguments for this method can be `NULL`. 
+
 
 ## SER Access Routines
 
@@ -25,6 +47,10 @@ void cserio_version_number(int* major, int* minor, int* micro);
  */
 int ser_create_file(serfile** sptr, const char* path, int* status);
 ```
+If the specified path already exists, the routine will fail and exit early. All header
+fields of the SER file are initialized to 0 aside from the little endian field which
+is set to `LITTLEENDIAN_TRUE == 1`.
+
 
 ### ser_open_file
 ```C
@@ -38,6 +64,12 @@ int ser_create_file(serfile** sptr, const char* path, int* status);
  */
 int ser_open_file(serfile** sptr, const char* path, int mode, int* status);
 ```
+If the argument passed for `mode` is set to any value beside `READWRITE`, then the routine
+will default to `READONLY` and continue. The routine will check the validity of the file
+by ensuring the header data correctly aligns with the image data and trailer data if present.
+If the data does not align, the file is considered invalid and the routine will fail, close
+the file, and exit.
+
 
 ### ser_close_file
 ```C
@@ -52,6 +84,10 @@ int ser_open_file(serfile** sptr, const char* path, int mode, int* status);
  */
 int ser_close_file(serfile* sptr, int* status);
 ```
+This is one of the few routines in CSERIO that does not exit immediately if `status` is 
+non-zero or `!= NO_ERROR`. It ignores the passed value and attempts to close the file
+anyway.
+
 
 ## Header Routines
 
