@@ -1,21 +1,3 @@
-## Primer
-There are several implementation/documentation details that should be known/considered 
-when using CSERIO routines.
-1. The first parameter of nearly all routines is a pointer to a struct of type `serfile`
-   and is required for proper functioning.
-2. The last parameter of nearly all routines is a pointer to an integer value known as
-   `status` that is used to communicate errors. More information on this can be found
-   on the [[Errors]] page.
-3. Parameters denoted by `(IO)` are considered input-output where the routine is expected
-   to modify the contents of the passed parameter. This is the method CSERIO uses to
-   return data to the user.
-4. Nearly all routines that involve reading or writing to the SER file are buffered. 
-   When a file is opened or created, all header and trailer data is read immediately and
-   stored in the `serfile`. Following reads and writes occur within the buffer. All changes
-   made to the buffer are written to the file upon close (*There may be a change or bypass
-   to this mechanism in a future update*).
-
-
 ## Core Routines
 
 ### cserio_version_number
@@ -48,8 +30,9 @@ numbers for CSERIO. The arguments for this method can be `NULL`.
 int ser_create_file(serfile** sptr, const char* path, int* status);
 ```
 If the specified path already exists, the routine will fail and exit early. All header
-fields of the SER file are initialized to 0 aside from the little endian field which
-is set to `LITTLEENDIAN_TRUE == 1`.
+fields of the SER file are initialized to 0 aside from the little endian field, which
+is set to `LITTLEENDIAN_TRUE == 1`, and the pixel-depth-per-plane field, which is
+initialized to `8`.
 
 
 ### ser_open_file
@@ -66,9 +49,9 @@ int ser_open_file(serfile** sptr, const char* path, int mode, int* status);
 ```
 If the argument passed for `mode` is set to any value beside `READWRITE`, then the routine
 will default to `READONLY` and continue. The routine will check the validity of the file
-by ensuring the header data correctly aligns with the image data and trailer data if present.
-If the data does not align, the file is considered invalid and the routine will fail, close
-the file, and exit.
+by ensuring the header data correctly aligns with the image data and trailer data if 
+present. If the data does not align, the file is considered invalid and the routine will 
+fail, close the file, and exit.
 
 
 ### ser_close_file
@@ -85,7 +68,7 @@ the file, and exit.
 int ser_close_file(serfile* sptr, int* status);
 ```
 This is one of the few routines in CSERIO that does not exit immediately if `status` is 
-non-zero or `!= NO_ERROR`. It ignores the passed value and attempts to close the file
+non-zero or `!= NO_ERROR`. It ignores the passed status and attempts to close the file
 anyway.
 
 
@@ -106,280 +89,302 @@ anyway.
 int ser_get_rec_count(serfile* sptr, int* rec_count, int* status);
 ```
 
-### ser_get_file_id
+### ser_read_file_id
 ```C
-/*  @brief  Get File ID
+/*  @brief  Read File ID
  *  @param  sptr        (I)     - Pointer to serfile.
  *  @param  file_id     (IO)    - Destination buffer.
  *  @param  status      (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_get_file_id(const serfile* sptr, char* file_id, int* status);
+int ser_read_file_id(const serfile* sptr, char* file_id, int* status);
 ```
 
-### ser_get_lu_id
+### ser_read_lu_id
 ```C
-/*  @brief  Get LU ID
+/*  @brief  Read LU ID
  *  @param  sptr        (I)     - Pointer to serfile.
  *  @param  lu_id       (IO)    - Destination buffer.
  *  @param  status      (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_get_lu_id(const serfile* sptr, int32_t* lu_id, int* status);
+int ser_read_lu_id(const serfile* sptr, int32_t* lu_id, int* status);
 ```
 
-### ser_get_color_id
+### ser_read_color_id
 ```C
-/*  @brief  Get Color ID
+/*  @brief  Read Color ID
  *  @param  sptr        (I)     - Pointer to serfile.
  *  @param  color_id    (IO)    - Destination buffer.
  *  @param  status      (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_get_color_id(const serfile* sptr, int32_t* color_id, int* status);
+int ser_read_color_id(const serfile* sptr, int32_t* color_id, int* status);
 ```
 
-### ser_get_little_endian
+### ser_read_little_endian
 ```C
-/*  @brief  Get Litte Endian
+/*  @brief  Read Litte Endian
  *  @param  sptr            (I)     - Pointer to serfile.
  *  @param  little_endian   (IO)    - Destination buffer.
  *  @param  status          (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_get_little_endian(const serfile* sptr, int32_t* little_endian, int* status);
+int ser_read_little_endian(const serfile* sptr, int32_t* little_endian, int* status);
 ```
 
-### ser_get_image_width
+### ser_read_image_width
 ```C
-/*  @brief  Get Image Width
+/*  @brief  Read Image Width
  *  @param  sptr            (I)     - Pointer to serfile.
  *  @param  image_width     (IO)    - Destination buffer.
  *  @param  status          (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_get_image_width(const serfile* sptr, int32_t* image_width, int* status);
+int ser_read_image_width(const serfile* sptr, int32_t* image_width, int* status);
 ```
 
-### ser_get_image_height
+### ser_read_image_height
 ```C
-/*  @brief  Get Image Height 
+/*  @brief  Read Image Height 
  *  @param  sptr            (I)     - Pointer to serfile.
  *  @param  image_height    (IO)    - Destination buffer.
  *  @param  status          (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_get_image_height(const serfile* sptr, int32_t* image_height, int* status);
+int ser_read_image_height(const serfile* sptr, int32_t* image_height, int* status);
 ```
 
-### ser_get_pixel_depth_per_plane
+### ser_read_pixel_depth_per_plane
 ```C
-/*  @brief  Get Pixel Depth Per Plane
+/*  @brief  Read Pixel Depth Per Plane
  *  @param  sptr                    (I)     - Pointer to serfile.
  *  @param  pixel_depth_per_plane   (IO)    - Destination buffer.
  *  @param  status                  (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_get_pixel_depth_per_plane(const serfile* sptr, int32_t* pixel_depth_per_plane, int* status);
+int ser_read_pixel_depth_per_plane(const serfile* sptr, int32_t* pixel_depth_per_plane, int* status);
 ```
 
-### ser_get_frame_count
+### ser_read_frame_count
 ```C
-/*  @brief  Get Frame Count
+/*  @brief  Read Frame Count
  *  @param  sptr        (I)     - Pointer to serfile.
  *  @param  frame_count (IO)    - Destination buffer.
  *  @param  status      (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_get_frame_count(const serfile* sptr, int32_t* frame_count, int* status);
+int ser_read_frame_count(const serfile* sptr, int32_t* frame_count, int* status);
 ```
 
-### ser_get_observer
+### ser_read_observer
 ```C
-/*  @brief  Get Observer
+/*  @brief  Read Observer
  *  @param  sptr        (I)     - Pointer to serfile.
  *  @param  observer    (IO)    - Destination buffer.
  *  @param  status      (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_get_observer(const serfile* sptr, char* observer, int* status);
+int ser_read_observer(const serfile* sptr, char* observer, int* status);
 ```
 
-### ser_get_instrument
+### ser_read_instrument
 ```C
-/*  @brief  Get Instrument 
+/*  @brief  Read Instrument 
  *  @param  sptr        (I)     - Pointer to serfile.
  *  @param  instrument  (IO)    - Destination buffer.
  *  @param  status      (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_get_instrument(const serfile* sptr, char* instrument, int* status);
+int ser_read_instrument(const serfile* sptr, char* instrument, int* status);
 ```
 
-### ser_get_telescope
+### ser_read_telescope
 ```C
-/*  @brief  Get Telescope
+/*  @brief  Read Telescope
  *  @param  sptr        (I)     - Pointer to serfile.
  *  @param  telescope   (IO)    - Destination buffer.
  *  @param  status      (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_get_telescope(const serfile* sptr, char* telescope, int* status);
+int ser_read_telescope(const serfile* sptr, char* telescope, int* status);
 ```
 
-### ser_get_date_time
+### ser_read_date_time
 ```C
-/*  @brief  Get Date Time
+/*  @brief  Read Date Time
  *  @param  sptr        (I)     - Pointer to serfile.
  *  @param  date_time   (IO)    - Destination buffer.
  *  @param  status      (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_get_date_time(const serfile* sptr, int64_t* date_time, int* status);
+int ser_read_date_time(const serfile* sptr, int64_t* date_time, int* status);
 ```
 
-### ser_get_date_time_utc
+### ser_read_date_time_utc
 ```C
-/*  @brief  Get Date Time UTC
+/*  @brief  Read Date Time UTC
  *  @param  sptr            (I)     - Pointer to serfile.
  *  @param  date_time_utc   (IO)    - Destination buffer.
  *  @param  status          (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_get_date_time_utc(const serfile* sptr, int64_t* date_time_utc, int* status);
+int ser_read_date_time_utc(const serfile* sptr, int64_t* date_time_utc, int* status);
 ```
 
-### ser_set_file_id
+### ser_write_file_id
 ```C
-/*  @brief  Set File ID.
+/*  @brief  Write File ID.
  *  @param  sptr                (I)     - Pointer to serfile.
  *  @param  file_id             (I)     - New File ID (char* string).
  *  @param  status              (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_set_file_id(serfile* sptr, const char* file_id, int* status);
+int ser_write_file_id(serfile* sptr, const char* file_id, int* status);
 ```
 
-### ser_set_lu_id
+### ser_write_lu_id
 ```C
-/*  @brief  Set LU ID.
+/*  @brief  Write LU ID.
  *  @param  sptr                (I)     - Pointer to serfile.
  *  @param  lu_id               (I)     - New LU ID.
  *  @param  status              (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_set_lu_id(serfile* sptr, const int32_t lu_id, int* status);
+int ser_write_lu_id(serfile* sptr, const int32_t lu_id, int* status);
 ```
 
-### ser_set_color_id
+### ser_write_color_id
 ```C
-/*  @brief  Set Color ID.
+/*  @brief  Write Color ID.
  *  @param  sptr                (I)     - Pointer to serfile.
  *  @param  color_id            (I)     - New Color ID
  *  @param  status              (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_set_color_id(serfile* sptr, const int32_t color_id, int* status);
+int ser_write_color_id(serfile* sptr, const int32_t color_id, int* status);
 ```
+The value passed for `color_id` must be one of the valid color IDs defined by 
+`cserio.h`, otherwise the routine will fail and exit early. Additionally, if the 
+color ID changes to one with a different data format, currently distinguished by
+color IDs less than 100 being single value formats and color IDs greater than or
+equal to 100 being triple value formats, while frame data is present, the routine 
+will fail and exit early.
 
-### ser_set_little_endian
+### ser_write_little_endian
 ```C
-/*  @brief  Set Little Endian.
+/*  @brief  Write Little Endian.
  *  @param  sptr                (I)     - Pointer to serfile.
  *  @param  little_endian       (I)     - New Little Endian
  *  @param  status              (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_set_little_endian(serfile* sptr, const int32_t little_endian, int* status);
+int ser_write_little_endian(serfile* sptr, const int32_t little_endian, int* status);
 ```
+The value passed for `little_endian` must be either `LITTLEENDIAN_TRUE` or 
+`LITTLEENDIAN_FALSE`, otherwise the routine will fail and exit early.
 
-### ser_set_image_width
+### ser_write_image_width
 ```C
-/*  @brief  Set Image Width.
+/*  @brief  Write Image Width.
  *  @param  sptr                (I)     - Pointer to serfile.
  *  @param  image_width         (I)     - New Image Width.
  *  @param  status              (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_set_image_width(serfile* sptr, const uint32_t image_width, int* status);
+int ser_write_image_width(serfile* sptr, const uint32_t image_width, int* status);
 ```
+The image width may only be changed so long as there is no frame data present,
+otherwise the routine will fail ane exit early.
 
-### ser_set_image_height
+### ser_write_image_height
 ```C
-/*  @brief  Set Image Height. 
+/*  @brief  Write Image Height. 
  *  @param  sptr                (I)     - Pointer to serfile.
  *  @param  image_height        (I)     - New Image Height.
  *  @param  status              (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_set_image_height(serfile* sptr, const uint32_t image_height, int* status);
+int ser_write_image_height(serfile* sptr, const uint32_t image_height, int* status);
 ```
+The image height may only be changed so long as there is no frame data present,
+otherwise the routine will fail ane exit early.
 
-### ser_set_pixel_depth_per_plane
+### ser_write_pixel_depth_per_plane
 ```C
-/*  @brief  Set Pixel Depth Per Plane.  
+/*  @brief  Write Pixel Depth Per Plane.  
  *  @param  sptr                    (I)     - Pointer to serfile.
  *  @param  pixel_depth_per_plane   (I)     - New Pixel Depth Per Plane.  
  *  @param  status                  (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_set_pixel_depth_per_plane(serfile* sptr, const int32_t pixel_depth_per_plane, int* status);
+int ser_write_pixel_depth_per_plane(serfile* sptr, const int32_t pixel_depth_per_plane, int* status);
 ```
+The value passed for `pixel_depth_per_plane` must be between 1 and 16, both including,
+otherwise the routine will fail and exit early. If frame data is present, switching
+from a depth that is less than or equal to 8 to a depth greater than 8, and vice versa,
+is invalid and the routine will fail and exit early.
 
-### ser_set_observer
+### ser_write_observer
 ```C
-/*  @brief  Set Observer.
+/*  @brief  Write Observer.
  *  @param  sptr                (I)     - Pointer to serfile.
  *  @param  observer            (I)     - New Observer (char* string).
  *  @param  status              (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_set_observer(serfile* sptr, const char* observer, int* status);
+int ser_write_observer(serfile* sptr, const char* observer, int* status);
 ```
 
-### ser_set_instrument
+### ser_write_instrument
 ```C
-/*  @brief  Set Instrument. 
+/*  @brief  Write Instrument. 
  *  @param  sptr                (I)     - Pointer to serfile.
  *  @param  instrument          (I)     - New Instrument (char* string).
  *  @param  status              (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_set_instrument(serfile* sptr, const char* instrument, int* status);
+int ser_write_instrument(serfile* sptr, const char* instrument, int* status);
 ```
 
-### ser_set_telescope
+### ser_write_telescope
 ```C
-/*  @brief  Set Telescope. 
+/*  @brief  Write Telescope. 
  *  @param  sptr                (I)     - Pointer to serfile.
  *  @param  telescope           (I)     - New Telescope (char* string).
  *  @param  status              (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_set_telescope(serfile* sptr, const char* telescope, int* status);
+int ser_write_telescope(serfile* sptr, const char* telescope, int* status);
 ```
 
-### ser_set_date_time
+### ser_write_date_time
 ```C
-/*  @brief  Set Date Time. 
+/*  @brief  Write Date Time. 
  *  @param  sptr                (I)     - Pointer to serfile.
  *  @param  date_time           (I)     - New Date Time.
  *  @param  status              (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_set_date_time(serfile* sptr, const int64_t date_time, int* status);
+int ser_write_date_time(serfile* sptr, const int64_t date_time, int* status);
 ```
+The date-time field for SER files serves as the indicator for whether or not
+a timestamp trailer exists or not. If the value is `<= 0`, there is no trailer,
+and if it is `> 0`, the trailer exists. If the value passed for `date_time` 
+switches the trailer state while frame data is present, the routine will fail
+and exit early.
 
-### ser_set_date_time_utc
+### ser_write_date_time_utc
 ```C
-/*  @brief  Set Date Time. 
+/*  @brief  Write Date Time. 
  *  @param  sptr                (I)     - Pointer to serfile.
  *  @param  date_time_utc       (I)     - New Date Time UTC.
  *  @param  status              (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_set_date_time_utc(serfile* sptr, const int64_t date_time_utc, int* status);
+int ser_write_date_time_utc(serfile* sptr, const int64_t date_time_utc, int* status);
 ```
+
 
 ## Image Routines
 
@@ -457,22 +462,6 @@ int ser_append_frame(serfile* sptr, const void* data, uint64_t timestamp, int* s
 
 ## Trailer Routines
 
-### ser_enable_trailer
-```C
-/*  @brief Enable the optional timestamp trailer.
- *
- *  Note that this may only be called in the case that there
- *  is no image data present in the SER. Attempts to call
- *  this method after data has been written with no associated
- *  timestamps will result in an error.
- *
- *  @param  sptr    (I)     - Pointer to serfile.
- *  @param  status  (IO)    - Error status.
- *  @return Error Status.
- */
-int ser_enable_trailer(serfile* sptr, int* status);
-```
-
 ### ser_get_timestamp
 ```C
 /*  @brief  Read trailer time stamp at index.
@@ -482,5 +471,6 @@ int ser_enable_trailer(serfile* sptr, int* status);
  *  @param  status  (IO)    - Error status.
  *  @return Error Status.
  */
-int ser_get_timestamp(serfile* sptr, int64_t* dest, size_t idx, int* status);
+int ser_read_timestamp(serfile* sptr, int64_t* dest, size_t idx, int* status);
 ```
+
